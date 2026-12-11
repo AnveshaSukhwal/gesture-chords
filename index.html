@@ -4,20 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gesture Chords</title>
-<style>
-  body { margin: 0; background: black; }
-  #stage { position: relative; width: 100%; max-width: calc(100vh * 16 / 9); margin: 0 auto; }
-  #video { width: 100%; display: block; transform: scaleX(-1); }
-  #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-</style>
+  <style>
+    body { margin: 0; background: black; }
+    #stage { position: relative; width: 100%; max-width: calc(100vh * 16 / 9); margin: 0 auto; }
+    #video { width: 100%; display: block; transform: scaleX(-1); }
+    #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    #panel {
+      position: absolute; top: 10px; right: 10px; width: 210px; max-height: 90%;
+      overflow: auto; background: rgba(0,0,0,0.65); color: white;
+      font: 14px sans-serif; padding: 10px; border-radius: 8px;
+    }
+    #panel select, #panel button { margin: 4px 2px; font-size: 14px; }
+    #list div { display: flex; justify-content: space-between; margin: 3px 0; }
+  </style>
 </head>
 <body>
   <div id="stage">
     <video id="video" autoplay playsinline></video>
     <canvas id="overlay"></canvas>
+    <div id="panel">
+      <b>Teach a chord</b><br>
+      <select id="root"></select><select id="type"></select><br>
+      <button id="rec">Record gesture</button>
+      <div id="list"></div>
+      <button id="clear">Clear all</button>
+    </div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  <script src="https://nbrosowsky.github.io/tonejs-instruments/Tonejs-Instruments.js"></script>
   <script type="module" src="script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
-<script src="https://nbrosowsky.github.io/tonejs-instruments/Tonejs-Instruments.js"></script>
 </body>
 </html>
